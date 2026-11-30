@@ -1,13 +1,7 @@
-#include <QApplication>
-#include <QPushButton>
+#include "src/bootstrap/ApplicationBootstrap.h"
 
 int main(int argc, char *argv[])
 {
-    QApplication app(argc, argv);
-
-    QPushButton button("Hello world!");
-    button.resize(200, 100);
-    button.show();
-
-    return app.exec();
+    ApplicationBootstrap bootstrap;
+    return bootstrap.run(argc, argv);
 }

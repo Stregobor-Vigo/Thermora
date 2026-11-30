@@ -139,3 +139,4 @@ CMakeLists.txt.user.*
 
 # Debug symbols
 *.dSYM/
+/desktop/qt-app/build-navigation/

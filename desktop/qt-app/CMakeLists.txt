@@ -1,3 +1,4 @@
+
 cmake_minimum_required(VERSION 3.21)
 
 project(ThermoraDesktop
@@ -21,6 +22,20 @@ find_package(Qt6 REQUIRED COMPONENTS
 
 add_executable(thermora-desktop
         main.cpp
+
+        src/bootstrap/ApplicationBootstrap.cpp
+        src/bootstrap/ApplicationBootstrap.h
+
+        src/presentation/shell/MainWindow.cpp
+        src/presentation/shell/MainWindow.h
+
+        src/presentation/screens/welcome/WelcomeScreen.cpp
+        src/presentation/screens/welcome/WelcomeScreen.h
+)
+
+target_include_directories(thermora-desktop
+        PRIVATE
+        ${CMAKE_CURRENT_SOURCE_DIR}/src
 )
 
 target_link_libraries(thermora-desktop
