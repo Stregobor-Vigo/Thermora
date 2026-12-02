@@ -1,4 +1,3 @@
-
 #include "WelcomeScreen.h"
 
 #include "../../widgets/cards/ActionCard.h"
@@ -41,10 +40,11 @@ WelcomeScreen::WelcomeScreen(QWidget *parent)
 
     actionsLayout_ = new QBoxLayout(QBoxLayout::LeftToRight);
     actionsLayout_->setObjectName("welcomeActionsLayout");
-    actionsLayout_->setSpacing(18);
+    actionsLayout_->setContentsMargins(0, 0, 0, 0);
+    actionsLayout_->setSpacing(20);
 
     auto *projectsButton = new ActionCard(
-        "▤",
+        "projects",
         "Мои проекты",
         "projectsButton",
         false,
@@ -52,7 +52,7 @@ WelcomeScreen::WelcomeScreen(QWidget *parent)
     );
 
     auto *newProjectButton = new ActionCard(
-        "＋",
+        "create",
         "Создать проект",
         "newProjectButton",
         true,
@@ -60,12 +60,16 @@ WelcomeScreen::WelcomeScreen(QWidget *parent)
     );
 
     auto *settingsButton = new ActionCard(
-        "⚙",
+        "settings",
         "Настройки",
         "settingsButton",
         false,
         this
     );
+
+    projectsButton->setFixedHeight(160);
+    newProjectButton->setFixedHeight(160);
+    settingsButton->setFixedHeight(160);
 
     actionsLayout_->addWidget(projectsButton);
     actionsLayout_->addWidget(newProjectButton);
@@ -94,6 +98,12 @@ WelcomeScreen::WelcomeScreen(QWidget *parent)
         this,
         &WelcomeScreen::openSettings
     );
+
+    actionsLayout_->setDirection(
+        width() < 850
+            ? QBoxLayout::TopToBottom
+            : QBoxLayout::LeftToRight
+    );
 }
 
 void WelcomeScreen::resizeEvent(QResizeEvent *event)
@@ -101,10 +111,14 @@ void WelcomeScreen::resizeEvent(QResizeEvent *event)
     QWidget::resizeEvent(event);
 
     if (actionsLayout_) {
-        if (width() < 650) {
-            actionsLayout_->setDirection(QBoxLayout::TopToBottom);
-        } else {
-            actionsLayout_->setDirection(QBoxLayout::LeftToRight);
-        }
+        const bool narrow = event->size().width() < 850;
+
+        actionsLayout_->setDirection(
+            narrow
+                ? QBoxLayout::TopToBottom
+                : QBoxLayout::LeftToRight
+        );
+
+        setMinimumHeight(narrow ? 850 : 0);
     }
 }

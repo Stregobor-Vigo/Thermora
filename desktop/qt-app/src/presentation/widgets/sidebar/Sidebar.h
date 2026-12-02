@@ -1,13 +1,12 @@
-
 #pragma once
 
 #include <QFrame>
 
 class QLabel;
 class QPushButton;
+class QPaintEvent;
 
-class Sidebar final : public QFrame
-{
+class Sidebar final : public QFrame {
     Q_OBJECT
 
 public:
@@ -16,8 +15,8 @@ public:
     void setCompact(bool compact);
     bool isCompact() const;
 
-    signals:
-        void openProjectsRequested();
+signals:
+    void openProjectsRequested();
     void openModelSelectionRequested();
     void openSettingsRequested();
 
@@ -26,7 +25,6 @@ private:
     void updateButtonTexts();
 
     QLabel *logo_ = nullptr;
-
     QPushButton *homeButton_ = nullptr;
     QPushButton *projectsButton_ = nullptr;
     QPushButton *modelsButton_ = nullptr;

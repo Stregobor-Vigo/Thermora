@@ -16,6 +16,8 @@
 #include <QVBoxLayout>
 #include <QResizeEvent>
 #include <QMenu>
+#include <QScrollArea>
+#include <QFrame>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -114,8 +116,15 @@ MainWindow::MainWindow(QWidget *parent)
     auto *contentLayout = new QVBoxLayout(contentArea);
     contentLayout->setContentsMargins(24, 24, 24, 24);
 
-    auto *welcomeScreen = new WelcomeScreen(contentArea);
-    contentLayout->addWidget(welcomeScreen);
+    auto *scrollArea = new QScrollArea(contentArea);
+    scrollArea->setWidgetResizable(true);
+    scrollArea->setFrameShape(QFrame::NoFrame);
+    scrollArea->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+
+    auto *welcomeScreen = new WelcomeScreen;
+    scrollArea->setWidget(welcomeScreen);
+
+    contentLayout->addWidget(scrollArea);
 
     bodyLayout->addWidget(sidebar_);
     bodyLayout->addWidget(contentArea, 1);

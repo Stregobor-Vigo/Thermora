@@ -94,11 +94,11 @@ QPushButton[class="actionCard"][primary="true"] {
     color: #FFFFFF;
     border: 1px solid #287DB5;
     border-radius: 12px;
-    padding: 24px;
+    padding: 18px;
     font-size: 17px;
     font-weight: 600;
     text-align: center;
-    min-height: 100px;
+    min-height: 140px;
 }
 
 QPushButton[class="actionCard"][primary="true"]:hover {
@@ -110,11 +110,11 @@ QPushButton[class="actionCard"][primary="false"] {
     color: #E0EAF5;
     border: 1px solid #344355;
     border-radius: 12px;
-    padding: 24px;
+    padding: 18px;
     font-size: 17px;
     font-weight: 600;
     text-align: center;
-    min-height: 100px;
+    min-height: 140px;
 }
 
 QPushButton[class="actionCard"][primary="false"]:hover {
@@ -157,4 +157,29 @@ QMenu::separator {
     height: 1px;
     background-color: #405166;
     margin: 5px 8px;
+}
+
+
+QLabel#actionCardTitle {
+    background-color: transparent;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+QWidget#actionCardIcon[primary="true"] {
+    color: #FFFFFF;
+}
+
+QWidget#actionCardIcon[primary="false"] {
+    color: #E0EAF5;
+}
+
+QLabel#actionCardTitle[primary="true"] {
+    color: #FFFFFF;
+    background-color: transparent;
+}
+
+QLabel#actionCardTitle[primary="false"] {
+    color: #E0EAF5;
+    background-color: transparent;
 }

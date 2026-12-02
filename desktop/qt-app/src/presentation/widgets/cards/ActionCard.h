@@ -1,8 +1,9 @@
-
 #pragma once
 
 #include <QPushButton>
 #include <QString>
+
+class QPaintEvent;
 
 class ActionCard final : public QPushButton
 {
@@ -14,4 +15,7 @@ public:
         bool primary = false,
         QWidget *parent = nullptr
     );
+
+protected:
+    void paintEvent(QPaintEvent *event) override;
 };
