@@ -183,3 +183,109 @@ QLabel#actionCardTitle[primary="false"] {
     color: #173B60;
     background-color: transparent;
 }
+
+QWidget#projectsPage {
+    background-color: #F3F6FA;
+}
+
+QLabel#projectsTitle {
+    color: #123B63;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+QLabel#projectsSubtitle {
+    color: #64788D;
+    font-size: 14px;
+}
+
+QLabel#projectsSectionTitle {
+    color: #173B60;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+QLineEdit#projectsSearchField {
+    background-color: #FFFFFF;
+    color: #173B60;
+    border: 1px solid #DCE5EE;
+    border-radius: 9px;
+    padding: 10px 14px;
+    font-size: 14px;
+}
+
+QLineEdit#projectsSearchField:focus {
+    border: 1px solid #176DA5;
+}
+
+QPushButton#createProjectButton {
+    background-color: #176DA5;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 9px;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+QPushButton#createProjectButton:hover {
+    background-color: #125A8A;
+}
+
+QFrame#projectCard {
+    background-color: #FFFFFF;
+    border: 1px solid #DCE5EE;
+    border-radius: 12px;
+}
+
+QFrame#projectCard:hover {
+    border: 1px solid #AFC6DA;
+}
+
+QWidget#projectFolderIcon {
+    background-color: #E8F2FA;
+    border-radius: 10px;
+}
+
+QLabel#projectCardTitle {
+    color: #173B60;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+QLabel#projectCardDescription {
+    color: #64788D;
+    font-size: 13px;
+}
+
+QLabel#projectCardDate {
+    color: #8495A6;
+    font-size: 12px;
+}
+
+QPushButton#projectOpenButton {
+    background-color: #EAF3FA;
+    color: #176DA5;
+    border: none;
+    border-radius: 7px;
+    padding: 7px 16px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+QPushButton#projectOpenButton:hover {
+    background-color: #D8EAF7;
+}
+
+QScrollArea#contentScrollArea {
+    background-color: #F3F6FA;
+    border: none;
+}
+
+QWidget#contentViewport {
+    background-color: #F3F6FA;
+}
+
+QStackedWidget#pageStack {
+    background-color: #F3F6FA;
+}

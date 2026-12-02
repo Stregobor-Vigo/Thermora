@@ -48,6 +48,11 @@ add_executable(Thermora
 
         src/presentation/theme/ThemeManager.cpp
         src/presentation/theme/ThemeManager.h
+
+        src/presentation/widgets/cards/ProjectCard.cpp
+        src/presentation/widgets/cards/ProjectCard.h
+        src/presentation/screens/projects/ProjectsPage.cpp
+        src/presentation/screens/projects/ProjectsPage.h
 )
 
 target_include_directories(Thermora

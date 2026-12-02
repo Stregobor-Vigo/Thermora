@@ -2,6 +2,7 @@
 #include "MainWindow.h"
 
 #include "../screens/welcome/WelcomeScreen.h"
+#include "../screens/projects/ProjectsPage.h"
 #include "../widgets/sidebar/Sidebar.h"
 #include "../widgets/menu/AppMenuBar.h"
 
@@ -17,7 +18,9 @@
 #include <QResizeEvent>
 #include <QMenu>
 #include <QScrollArea>
+#include <QStackedWidget>
 #include <QFrame>
+#include <QAbstractAnimation>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -117,19 +120,118 @@ MainWindow::MainWindow(QWidget *parent)
     contentLayout->setContentsMargins(24, 24, 24, 24);
 
     auto *scrollArea = new QScrollArea(contentArea);
+    scrollArea->setObjectName("contentScrollArea");
     scrollArea->setWidgetResizable(true);
     scrollArea->setFrameShape(QFrame::NoFrame);
     scrollArea->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
 
-    auto *welcomeScreen = new WelcomeScreen;
-    scrollArea->setWidget(welcomeScreen);
+    scrollArea->viewport()->setObjectName("contentViewport");
 
+    welcomeScreen_ = new WelcomeScreen;
+    projectsPage_ = new ProjectsPage;
+    pageStack_ = new QStackedWidget;
+    pageStack_->setObjectName("pageStack");
+
+    pageStack_->addWidget(welcomeScreen_);
+    pageStack_->addWidget(projectsPage_);
+
+    scrollArea->setWidget(pageStack_);
     contentLayout->addWidget(scrollArea);
 
     bodyLayout->addWidget(sidebar_);
     bodyLayout->addWidget(contentArea, 1);
 
     rootLayout->addWidget(body, 1);
+
+    connect(
+        this,
+        &MainWindow::openHomeRequested,
+        this,
+        [this]() {
+            pageStack_->setCurrentWidget(welcomeScreen_);
+            sidebar_->setCurrentPage(Sidebar::Page::Home);
+        }
+    );
+
+    connect(
+        this,
+        &MainWindow::openProjectsRequested,
+        this,
+        [this]() {
+            pageStack_->setCurrentWidget(projectsPage_);
+            sidebar_->setCurrentPage(Sidebar::Page::Projects);
+        }
+    );
+
+    connect(
+        this,
+        &MainWindow::openModelSelectionRequested,
+        this,
+        [this]() {
+            sidebar_->setCurrentPage(Sidebar::Page::Models);
+        }
+    );
+
+    connect(
+        this,
+        &MainWindow::openSettingsRequested,
+        this,
+        [this]() {
+            sidebar_->setCurrentPage(Sidebar::Page::Settings);
+        }
+    );
+
+    connect(
+        welcomeScreen_,
+        &WelcomeScreen::openProjects,
+        this,
+        &MainWindow::openProjectsRequested
+    );
+
+    connect(
+        welcomeScreen_,
+        &WelcomeScreen::openModelSelection,
+        this,
+        &MainWindow::openModelSelectionRequested
+    );
+
+    connect(
+        welcomeScreen_,
+        &WelcomeScreen::openSettings,
+        this,
+        &MainWindow::openSettingsRequested
+    );
+
+    connect(
+        projectsPage_,
+        &ProjectsPage::createProjectRequested,
+        this,
+        &MainWindow::openModelSelectionRequested
+    );
+
+    connect(
+        projectsPage_,
+        &ProjectsPage::openProjectRequested,
+        this,
+        &MainWindow::projectOpenRequested
+    );
+
+    connect(
+        menuButton_,
+        &QPushButton::clicked,
+        this,
+        [this]() {
+            sidebarCollapsed_ = !sidebarCollapsed_;
+            updateResponsiveLayout();
+        }
+    );
+
+    connect(
+        sidebar_,
+        &Sidebar::openHomeRequested,
+        this,
+        &MainWindow::openHomeRequested
+    );
 
     connect(
         sidebar_,
@@ -150,16 +252,6 @@ MainWindow::MainWindow(QWidget *parent)
         &Sidebar::openSettingsRequested,
         this,
         &MainWindow::openSettingsRequested
-    );
-
-    connect(
-        menuButton_,
-        &QPushButton::clicked,
-        this,
-        [this]() {
-            sidebarCollapsed_ = !sidebarCollapsed_;
-            updateResponsiveLayout();
-        }
     );
 
     connect(

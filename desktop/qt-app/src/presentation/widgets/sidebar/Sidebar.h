@@ -4,18 +4,26 @@
 
 class QLabel;
 class QPushButton;
-class QPaintEvent;
 
 class Sidebar final : public QFrame {
     Q_OBJECT
 
 public:
+    enum class Page {
+        Home,
+        Projects,
+        Models,
+        Settings
+    };
+
     explicit Sidebar(QWidget *parent = nullptr);
 
     void setCompact(bool compact);
     bool isCompact() const;
+    void setCurrentPage(Page page);
 
 signals:
+    void openHomeRequested();
     void openProjectsRequested();
     void openModelSelectionRequested();
     void openSettingsRequested();

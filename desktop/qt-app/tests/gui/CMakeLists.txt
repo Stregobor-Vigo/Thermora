@@ -27,6 +27,12 @@ add_executable(thermora-main-window-test
 
         ../../src/presentation/screens/welcome/WelcomeScreen.cpp
         ../../src/presentation/screens/welcome/WelcomeScreen.h
+
+        ../../src/presentation/screens/projects/ProjectsPage.cpp
+        ../../src/presentation/screens/projects/ProjectsPage.h
+
+        ../../src/presentation/widgets/cards/ProjectCard.cpp
+        ../../src/presentation/widgets/cards/ProjectCard.h
 )
 
 target_link_libraries(thermora-main-window-test
@@ -70,5 +76,36 @@ add_test(
 )
 
 set_tests_properties(WelcomeScreenTest PROPERTIES
+        ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+)
+
+# Projects Page GUI Tests
+
+add_executable(thermora-projects-page-test
+        ProjectsPageTest.cpp
+        ProjectsPageTest.h
+
+        ../../src/presentation/screens/projects/ProjectsPage.cpp
+        ../../src/presentation/screens/projects/ProjectsPage.h
+
+        ../../src/presentation/widgets/cards/ProjectCard.cpp
+        ../../src/presentation/widgets/cards/ProjectCard.h
+
+        ../../src/presentation/widgets/headers/PageHeader.cpp
+        ../../src/presentation/widgets/headers/PageHeader.h
+)
+
+target_link_libraries(thermora-projects-page-test
+        PRIVATE
+        Qt6::Test
+        Qt6::Widgets
+)
+
+add_test(
+        NAME ProjectsPageTest
+        COMMAND thermora-projects-page-test
+)
+
+set_tests_properties(ProjectsPageTest PROPERTIES
         ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
 )

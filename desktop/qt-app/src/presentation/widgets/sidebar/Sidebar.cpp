@@ -1,3 +1,4 @@
+
 #include "Sidebar.h"
 
 #include <QButtonGroup>
@@ -191,6 +192,9 @@ void Sidebar::createNavigation() {
     homeButton_->setChecked(true);
     layout->addStretch();
 
+    connect(homeButton_, &QPushButton::clicked,
+            this, &Sidebar::openHomeRequested);
+
     connect(projectsButton_, &QPushButton::clicked,
             this, &Sidebar::openProjectsRequested);
 
@@ -199,6 +203,26 @@ void Sidebar::createNavigation() {
 
     connect(settingsButton_, &QPushButton::clicked,
             this, &Sidebar::openSettingsRequested);
+}
+
+void Sidebar::setCurrentPage(Page page) {
+    switch (page) {
+    case Page::Home:
+        homeButton_->setChecked(true);
+        break;
+
+    case Page::Projects:
+        projectsButton_->setChecked(true);
+        break;
+
+    case Page::Models:
+        modelsButton_->setChecked(true);
+        break;
+
+    case Page::Settings:
+        settingsButton_->setChecked(true);
+        break;
+    }
 }
 
 void Sidebar::setCompact(bool compact) {

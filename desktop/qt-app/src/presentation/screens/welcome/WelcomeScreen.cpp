@@ -100,7 +100,7 @@ WelcomeScreen::WelcomeScreen(QWidget *parent)
     );
 
     actionsLayout_->setDirection(
-        width() < 850
+        width() < 650
             ? QBoxLayout::TopToBottom
             : QBoxLayout::LeftToRight
     );
@@ -111,7 +111,7 @@ void WelcomeScreen::resizeEvent(QResizeEvent *event)
     QWidget::resizeEvent(event);
 
     if (actionsLayout_) {
-        const bool narrow = event->size().width() < 850;
+        const bool narrow = event->size().width() < 650;
 
         actionsLayout_->setDirection(
             narrow
@@ -119,6 +119,6 @@ void WelcomeScreen::resizeEvent(QResizeEvent *event)
                 : QBoxLayout::LeftToRight
         );
 
-        setMinimumHeight(narrow ? 850 : 0);
+        setMinimumHeight(narrow ? 650 : 0);
     }
 }
