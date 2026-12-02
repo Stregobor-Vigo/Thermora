@@ -7,6 +7,7 @@
 #include <QVBoxLayout>
 #include <QList>
 #include <QString>
+#include <QStyle>
 
 Sidebar::Sidebar(QWidget *parent)
     : QFrame(parent)
@@ -65,18 +66,34 @@ void Sidebar::createNavigation()
 
     layout->addStretch();
 
-    connect(projectsButton_, &QPushButton::clicked,
-            this, &Sidebar::openProjectsRequested);
+    connect(
+        projectsButton_,
+        &QPushButton::clicked,
+        this,
+        &Sidebar::openProjectsRequested
+    );
 
-    connect(modelsButton_, &QPushButton::clicked,
-            this, &Sidebar::openModelSelectionRequested);
+    connect(
+        modelsButton_,
+        &QPushButton::clicked,
+        this,
+        &Sidebar::openModelSelectionRequested
+    );
 
-    connect(settingsButton_, &QPushButton::clicked,
-            this, &Sidebar::openSettingsRequested);
+    connect(
+        settingsButton_,
+        &QPushButton::clicked,
+        this,
+        &Sidebar::openSettingsRequested
+    );
 }
 
 void Sidebar::setCompact(bool compact)
 {
+    if (compact_ == compact) {
+        return;
+    }
+
     compact_ = compact;
 
     setFixedWidth(compact_ ? 80 : 230);
@@ -91,6 +108,13 @@ bool Sidebar::isCompact() const
 
 void Sidebar::updateButtonTexts()
 {
+    const QList<QPushButton *> buttons = {
+        homeButton_,
+        projectsButton_,
+        modelsButton_,
+        settingsButton_
+    };
+
     if (compact_) {
         logo_->setText("❖");
 
@@ -103,14 +127,6 @@ void Sidebar::updateButtonTexts()
         projectsButton_->setToolTip("Мои проекты");
         modelsButton_->setToolTip("Выбор модели");
         settingsButton_->setToolTip("Настройки");
-
-        const QString compactStyle =
-            "text-align: center; padding: 12px 0px;";
-
-        homeButton_->setStyleSheet(compactStyle);
-        projectsButton_->setStyleSheet(compactStyle);
-        modelsButton_->setStyleSheet(compactStyle);
-        settingsButton_->setStyleSheet(compactStyle);
     } else {
         logo_->setText("❖ THERMORA");
 
@@ -123,13 +139,13 @@ void Sidebar::updateButtonTexts()
         projectsButton_->setToolTip("");
         modelsButton_->setToolTip("");
         settingsButton_->setToolTip("");
+    }
 
-        const QString expandedStyle =
-            "text-align: left; padding: 12px;";
+    for (auto *button : buttons) {
+        button->setProperty("compact", compact_);
 
-        homeButton_->setStyleSheet(expandedStyle);
-        projectsButton_->setStyleSheet(expandedStyle);
-        modelsButton_->setStyleSheet(expandedStyle);
-        settingsButton_->setStyleSheet(expandedStyle);
+        button->style()->unpolish(button);
+        button->style()->polish(button);
+        button->update();
     }
 }

@@ -23,6 +23,8 @@ find_package(Qt6 REQUIRED COMPONENTS
 add_executable(Thermora
         main.cpp
 
+        resources/thermora.qrc
+
         src/bootstrap/ApplicationBootstrap.cpp
         src/bootstrap/ApplicationBootstrap.h
 
@@ -40,8 +42,12 @@ add_executable(Thermora
 
         src/presentation/widgets/headers/PageHeader.cpp
         src/presentation/widgets/headers/PageHeader.h
+
         src/presentation/widgets/menu/AppMenuBar.cpp
         src/presentation/widgets/menu/AppMenuBar.h
+
+        src/presentation/theme/ThemeManager.cpp
+        src/presentation/theme/ThemeManager.h
 )
 
 target_include_directories(Thermora

@@ -1,0 +1,160 @@
+
+QMainWindow {
+    background-color: #171E27;
+}
+
+QWidget#centralWidget,
+QWidget#contentArea,
+QWidget#welcomeScreen {
+    background-color: #171E27;
+}
+
+QWidget#topBar {
+    background-color: #202B38;
+    border-bottom: 1px solid #344355;
+}
+
+QLabel#appName {
+    color: #E5EFFA;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+QPushButton#menuButton {
+    background-color: transparent;
+    color: #D4E2F0;
+    border: none;
+    border-radius: 7px;
+    font-size: 22px;
+    min-width: 40px;
+    min-height: 40px;
+}
+
+QPushButton#menuButton:hover {
+    background-color: #344355;
+}
+
+QFrame#sidebar {
+    background-color: #101923;
+    border: none;
+}
+
+QLabel#sidebarLogo {
+    color: #FFFFFF;
+    font-size: 19px;
+    font-weight: 700;
+    padding: 14px 8px;
+}
+
+QPushButton[class="navButton"] {
+    background-color: transparent;
+    color: #B8C9DA;
+    border: none;
+    border-radius: 7px;
+    text-align: left;
+    padding: 12px;
+    font-size: 14px;
+    min-height: 24px;
+}
+
+QPushButton[class="navButton"]:hover {
+    background-color: #26394D;
+    color: #FFFFFF;
+}
+
+QPushButton[class="navButton"]:checked {
+    background-color: #315C83;
+    color: #FFFFFF;
+}
+
+QPushButton[class="navButton"][compact="true"] {
+    text-align: center;
+    padding: 12px 0px;
+}
+
+QLabel#welcomeTitle {
+    color: #E5EFFA;
+    font-size: 34px;
+    font-weight: 700;
+}
+
+QLabel#welcomeSubtitle {
+    color: #A2B2C4;
+    font-size: 16px;
+}
+
+QLabel#sectionTitle {
+    color: #DCE8F5;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+QPushButton[class="actionCard"][primary="true"] {
+    background-color: #287DB5;
+    color: #FFFFFF;
+    border: 1px solid #287DB5;
+    border-radius: 12px;
+    padding: 24px;
+    font-size: 17px;
+    font-weight: 600;
+    text-align: center;
+    min-height: 100px;
+}
+
+QPushButton[class="actionCard"][primary="true"]:hover {
+    background-color: #3594D1;
+}
+
+QPushButton[class="actionCard"][primary="false"] {
+    background-color: #202B38;
+    color: #E0EAF5;
+    border: 1px solid #344355;
+    border-radius: 12px;
+    padding: 24px;
+    font-size: 17px;
+    font-weight: 600;
+    text-align: center;
+    min-height: 100px;
+}
+
+QPushButton[class="actionCard"][primary="false"]:hover {
+    background-color: #2A3A4D;
+    border: 1px solid #4C80AA;
+}
+
+QMenuBar {
+    background-color: #202B38;
+    color: #DCE8F5;
+    border: none;
+}
+
+QMenuBar::item {
+    background-color: transparent;
+    padding: 6px 10px;
+}
+
+QMenuBar::item:selected {
+    background-color: #344355;
+}
+
+QMenu {
+    background-color: #202B38;
+    color: #DCE8F5;
+    border: 1px solid #405166;
+    padding: 5px;
+}
+
+QMenu::item {
+    padding: 7px 28px 7px 12px;
+    border-radius: 4px;
+}
+
+QMenu::item:selected {
+    background-color: #344A61;
+}
+
+QMenu::separator {
+    height: 1px;
+    background-color: #405166;
+    margin: 5px 8px;
+}

@@ -14,29 +14,6 @@ WelcomeScreen::WelcomeScreen(QWidget *parent)
 {
     setObjectName("welcomeScreen");
 
-    setStyleSheet(R"(
-        QWidget#welcomeScreen {
-            background-color: #F3F6FA;
-        }
-
-        QLabel#welcomeTitle {
-            color: #123B63;
-            font-size: 34px;
-            font-weight: 700;
-        }
-
-        QLabel#welcomeSubtitle {
-            color: #64788D;
-            font-size: 16px;
-        }
-
-        QLabel#sectionTitle {
-            color: #173B60;
-            font-size: 20px;
-            font-weight: 600;
-        }
-    )");
-
     auto *rootLayout = new QVBoxLayout(this);
     rootLayout->setContentsMargins(24, 30, 24, 30);
     rootLayout->setSpacing(18);

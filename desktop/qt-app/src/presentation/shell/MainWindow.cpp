@@ -5,12 +5,17 @@
 #include "../widgets/sidebar/Sidebar.h"
 #include "../widgets/menu/AppMenuBar.h"
 
+#include <QAction>
+#include <QActionGroup>
+#include <QGraphicsOpacityEffect>
+#include <QPropertyAnimation>
 #include <QWidget>
 #include <QPushButton>
 #include <QLabel>
 #include <QHBoxLayout>
 #include <QVBoxLayout>
 #include <QResizeEvent>
+#include <QMenu>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -19,80 +24,57 @@ MainWindow::MainWindow(QWidget *parent)
     resize(1200, 800);
     setMinimumSize(420, 560);
 
+    themeManager_.applySavedTheme();
+    pendingTheme_ = themeManager_.currentTheme();
+
     appMenuBar_ = new AppMenuBar(this);
+    appMenuBar_->setNativeMenuBar(true);
     setMenuBar(appMenuBar_);
 
-    setStyleSheet(R"(
-        QMainWindow {
-            background-color: #F3F6FA;
-        }
-
-        QWidget#topBar {
-            background-color: #FFFFFF;
-            border-bottom: 1px solid #E5EAF0;
-        }
-
-        QLabel#appName {
-            color: #173B60;
-            font-size: 17px;
-            font-weight: 700;
-        }
-
-        QPushButton#menuButton {
-            background-color: transparent;
-            color: #24496D;
-            border: none;
-            border-radius: 7px;
-            font-size: 22px;
-            min-width: 40px;
-            min-height: 40px;
-        }
-
-        QPushButton#menuButton:hover {
-            background-color: #EAF1F8;
-        }
-
-        QFrame#sidebar {
-            background-color: #123B63;
-            border: none;
-        }
-
-        QLabel#sidebarLogo {
-            color: white;
-            font-size: 19px;
-            font-weight: 700;
-            padding: 14px 8px;
-        }
-
-        QPushButton.navButton {
-            background-color: transparent;
-            color: #D8E6F3;
-            border: none;
-            border-radius: 7px;
-            text-align: left;
-            padding: 12px;
-            font-size: 14px;
-            min-height: 24px;
-        }
-
-        QPushButton.navButton:hover {
-            background-color: #24547F;
-            color: white;
-        }
-
-        QPushButton.navButton:checked {
-            background-color: #2C6598;
-            color: white;
-        }
-
-        QWidget#contentArea {
-            background-color: #F3F6FA;
-        }
-    )");
+    createThemeMenu();
 
     auto *centralWidget = new QWidget(this);
     centralWidget->setObjectName("centralWidget");
     setCentralWidget(centralWidget);
+
+    contentOpacityEffect_ = new QGraphicsOpacityEffect(centralWidget);
+    contentOpacityEffect_->setOpacity(1.0);
+    centralWidget->setGraphicsEffect(contentOpacityEffect_);
+
+    themeAnimation_ = new QPropertyAnimation(
+        contentOpacityEffect_,
+        "opacity",
+        this
+    );
+
+    themeAnimation_->setDuration(180);
+
+    connect(
+        themeAnimation_,
+        &QPropertyAnimation::finished,
+        this,
+        [this]() {
+            if (themeFadeOutPhase_) {
+                themeManager_.setTheme(pendingTheme_);
+
+                themeFadeOutPhase_ = false;
+
+                themeAnimation_->setDuration(180);
+                themeAnimation_->setStartValue(0.0);
+                themeAnimation_->setEndValue(1.0);
+                themeAnimation_->start();
+
+                return;
+            }
+
+            if (pendingTheme_ != themeManager_.currentTheme()) {
+                startThemeFadeOut();
+                return;
+            }
+
+            themeFadeOutPhase_ = true;
+        }
+    );
 
     auto *rootLayout = new QVBoxLayout(centralWidget);
     rootLayout->setContentsMargins(0, 0, 0, 0);
@@ -272,6 +254,87 @@ MainWindow::MainWindow(QWidget *parent)
     );
 
     updateResponsiveLayout();
+}
+
+void MainWindow::createThemeMenu()
+{
+    QMenu *viewMenu = nullptr;
+
+    for (QAction *action : appMenuBar_->actions()) {
+        if (action->text() == "Вид") {
+            viewMenu = action->menu();
+            break;
+        }
+    }
+
+    if (!viewMenu) {
+        return;
+    }
+
+    viewMenu->addSeparator();
+
+    QMenu *themeMenu = viewMenu->addMenu("Тема");
+
+    auto *themeGroup = new QActionGroup(themeMenu);
+    themeGroup->setExclusive(true);
+
+    QAction *lightAction = themeMenu->addAction("Светлая");
+    lightAction->setCheckable(true);
+    themeGroup->addAction(lightAction);
+
+    QAction *darkAction = themeMenu->addAction("Тёмная");
+    darkAction->setCheckable(true);
+    themeGroup->addAction(darkAction);
+
+    const bool darkTheme =
+        themeManager_.currentTheme() == ThemeManager::Theme::Dark;
+
+    lightAction->setChecked(!darkTheme);
+    darkAction->setChecked(darkTheme);
+
+    connect(
+        lightAction,
+        &QAction::triggered,
+        this,
+        [this]() {
+            animateThemeChange(ThemeManager::Theme::Light);
+        }
+    );
+
+    connect(
+        darkAction,
+        &QAction::triggered,
+        this,
+        [this]() {
+            animateThemeChange(ThemeManager::Theme::Dark);
+        }
+    );
+}
+
+void MainWindow::animateThemeChange(ThemeManager::Theme theme)
+{
+    pendingTheme_ = theme;
+
+    if (themeAnimation_->state() == QAbstractAnimation::Running) {
+        return;
+    }
+
+    if (themeManager_.currentTheme() == theme) {
+        return;
+    }
+
+    startThemeFadeOut();
+}
+
+void MainWindow::startThemeFadeOut()
+{
+    themeFadeOutPhase_ = true;
+
+    themeAnimation_->stop();
+    themeAnimation_->setDuration(180);
+    themeAnimation_->setStartValue(contentOpacityEffect_->opacity());
+    themeAnimation_->setEndValue(0.0);
+    themeAnimation_->start();
 }
 
 void MainWindow::resizeEvent(QResizeEvent *event)

@@ -5,8 +5,13 @@ add_executable(thermora-main-window-test
         MainWindowTest.cpp
         MainWindowTest.h
 
+        ../../resources/thermora.qrc
+
         ../../src/presentation/shell/MainWindow.cpp
         ../../src/presentation/shell/MainWindow.h
+
+        ../../src/presentation/theme/ThemeManager.cpp
+        ../../src/presentation/theme/ThemeManager.h
 
         ../../src/presentation/widgets/sidebar/Sidebar.cpp
         ../../src/presentation/widgets/sidebar/Sidebar.h

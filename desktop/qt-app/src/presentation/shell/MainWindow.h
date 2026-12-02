@@ -3,9 +3,13 @@
 
 #include <QMainWindow>
 
+#include "../theme/ThemeManager.h"
+
 class QWidget;
 class QPushButton;
 class QResizeEvent;
+class QGraphicsOpacityEffect;
+class QPropertyAnimation;
 class Sidebar;
 class AppMenuBar;
 
@@ -29,10 +33,22 @@ protected:
 
 private:
     void updateResponsiveLayout();
+    void createThemeMenu();
+
+    void animateThemeChange(ThemeManager::Theme theme);
+    void startThemeFadeOut();
 
     Sidebar *sidebar_ = nullptr;
     AppMenuBar *appMenuBar_ = nullptr;
     QPushButton *menuButton_ = nullptr;
+
+    ThemeManager themeManager_;
+
+    QGraphicsOpacityEffect *contentOpacityEffect_ = nullptr;
+    QPropertyAnimation *themeAnimation_ = nullptr;
+
+    ThemeManager::Theme pendingTheme_ = ThemeManager::Theme::Light;
+    bool themeFadeOutPhase_ = true;
 
     bool sidebarCollapsed_ = false;
 };
