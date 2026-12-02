@@ -20,7 +20,7 @@ find_package(Qt6 REQUIRED COMPONENTS
         Widgets
 )
 
-add_executable(thermora-desktop
+add_executable(Thermora
         main.cpp
 
         src/bootstrap/ApplicationBootstrap.cpp
@@ -31,14 +31,25 @@ add_executable(thermora-desktop
 
         src/presentation/screens/welcome/WelcomeScreen.cpp
         src/presentation/screens/welcome/WelcomeScreen.h
+
+        src/presentation/widgets/sidebar/Sidebar.cpp
+        src/presentation/widgets/sidebar/Sidebar.h
+
+        src/presentation/widgets/cards/ActionCard.cpp
+        src/presentation/widgets/cards/ActionCard.h
+
+        src/presentation/widgets/headers/PageHeader.cpp
+        src/presentation/widgets/headers/PageHeader.h
+        src/presentation/widgets/menu/AppMenuBar.cpp
+        src/presentation/widgets/menu/AppMenuBar.h
 )
 
-target_include_directories(thermora-desktop
+target_include_directories(Thermora
         PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}/src
 )
 
-target_link_libraries(thermora-desktop
+target_link_libraries(Thermora
         PRIVATE
         Qt6::Core
         Qt6::Gui

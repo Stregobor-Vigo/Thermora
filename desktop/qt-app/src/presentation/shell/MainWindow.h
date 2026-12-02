@@ -5,8 +5,9 @@
 
 class QWidget;
 class QPushButton;
-class QLabel;
 class QResizeEvent;
+class Sidebar;
+class AppMenuBar;
 
 class MainWindow final : public QMainWindow
 {
@@ -16,28 +17,22 @@ public:
     explicit MainWindow(QWidget *parent = nullptr);
 
     signals:
-        void openProjectsRequested();
+        void openHomeRequested();
+    void openProjectsRequested();
     void openModelSelectionRequested();
+    void openResultsRequested();
     void openSettingsRequested();
+    void aboutRequested();
 
 protected:
     void resizeEvent(QResizeEvent *event) override;
 
 private:
-    void createSidebar();
     void updateResponsiveLayout();
-    void updateSidebarButtonTexts();
 
-    QWidget *centralWidget_ = nullptr;
-    QWidget *sidebar_ = nullptr;
-
-    QLabel *sidebarLogo_ = nullptr;
-
+    Sidebar *sidebar_ = nullptr;
+    AppMenuBar *appMenuBar_ = nullptr;
     QPushButton *menuButton_ = nullptr;
-    QPushButton *homeButton_ = nullptr;
-    QPushButton *projectsButton_ = nullptr;
-    QPushButton *modelsButton_ = nullptr;
-    QPushButton *settingsButton_ = nullptr;
 
     bool sidebarCollapsed_ = false;
 };

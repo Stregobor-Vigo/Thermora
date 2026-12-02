@@ -2,23 +2,25 @@
 #include "MainWindow.h"
 
 #include "../screens/welcome/WelcomeScreen.h"
+#include "../widgets/sidebar/Sidebar.h"
+#include "../widgets/menu/AppMenuBar.h"
 
 #include <QWidget>
-#include <QFrame>
 #include <QPushButton>
 #include <QLabel>
 #include <QHBoxLayout>
 #include <QVBoxLayout>
 #include <QResizeEvent>
-#include <QButtonGroup>
-#include <QList>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
 {
-    setWindowTitle("Thermora Desktop");
+    setWindowTitle("Thermora");
     resize(1200, 800);
     setMinimumSize(420, 560);
+
+    appMenuBar_ = new AppMenuBar(this);
+    setMenuBar(appMenuBar_);
 
     setStyleSheet(R"(
         QMainWindow {
@@ -88,15 +90,15 @@ MainWindow::MainWindow(QWidget *parent)
         }
     )");
 
-    centralWidget_ = new QWidget(this);
-    centralWidget_->setObjectName("centralWidget");
-    setCentralWidget(centralWidget_);
+    auto *centralWidget = new QWidget(this);
+    centralWidget->setObjectName("centralWidget");
+    setCentralWidget(centralWidget);
 
-    auto *rootLayout = new QVBoxLayout(centralWidget_);
+    auto *rootLayout = new QVBoxLayout(centralWidget);
     rootLayout->setContentsMargins(0, 0, 0, 0);
     rootLayout->setSpacing(0);
 
-    auto *topBar = new QWidget(centralWidget_);
+    auto *topBar = new QWidget(centralWidget);
     topBar->setObjectName("topBar");
     topBar->setFixedHeight(58);
 
@@ -116,13 +118,13 @@ MainWindow::MainWindow(QWidget *parent)
 
     rootLayout->addWidget(topBar);
 
-    auto *body = new QWidget(centralWidget_);
+    auto *body = new QWidget(centralWidget);
 
     auto *bodyLayout = new QHBoxLayout(body);
     bodyLayout->setContentsMargins(0, 0, 0, 0);
     bodyLayout->setSpacing(0);
 
-    createSidebar();
+    sidebar_ = new Sidebar(body);
 
     auto *contentArea = new QWidget(body);
     contentArea->setObjectName("contentArea");
@@ -138,79 +140,138 @@ MainWindow::MainWindow(QWidget *parent)
 
     rootLayout->addWidget(body, 1);
 
-    connect(menuButton_, &QPushButton::clicked,
-            this, [this]() {
-        sidebarCollapsed_ = !sidebarCollapsed_;
-        updateResponsiveLayout();
-    });
+    connect(
+        sidebar_,
+        &Sidebar::openProjectsRequested,
+        this,
+        &MainWindow::openProjectsRequested
+    );
+
+    connect(
+        sidebar_,
+        &Sidebar::openModelSelectionRequested,
+        this,
+        &MainWindow::openModelSelectionRequested
+    );
+
+    connect(
+        sidebar_,
+        &Sidebar::openSettingsRequested,
+        this,
+        &MainWindow::openSettingsRequested
+    );
+
+    connect(
+        menuButton_,
+        &QPushButton::clicked,
+        this,
+        [this]() {
+            sidebarCollapsed_ = !sidebarCollapsed_;
+            updateResponsiveLayout();
+        }
+    );
+
+    connect(
+        appMenuBar_,
+        &AppMenuBar::newProjectRequested,
+        this,
+        &MainWindow::openModelSelectionRequested
+    );
+
+    connect(
+        appMenuBar_,
+        &AppMenuBar::openProjectRequested,
+        this,
+        &MainWindow::openProjectsRequested
+    );
+
+    connect(
+        appMenuBar_,
+        &AppMenuBar::openHomeRequested,
+        this,
+        &MainWindow::openHomeRequested
+    );
+
+    connect(
+        appMenuBar_,
+        &AppMenuBar::openProjectsRequested,
+        this,
+        &MainWindow::openProjectsRequested
+    );
+
+    connect(
+        appMenuBar_,
+        &AppMenuBar::openModelSelectionRequested,
+        this,
+        &MainWindow::openModelSelectionRequested
+    );
+
+    connect(
+        appMenuBar_,
+        &AppMenuBar::openResultsRequested,
+        this,
+        &MainWindow::openResultsRequested
+    );
+
+    connect(
+        appMenuBar_,
+        &AppMenuBar::openSettingsRequested,
+        this,
+        &MainWindow::openSettingsRequested
+    );
+
+    connect(
+        appMenuBar_,
+        &AppMenuBar::aboutRequested,
+        this,
+        &MainWindow::aboutRequested
+    );
+
+    connect(
+        appMenuBar_,
+        &AppMenuBar::quitRequested,
+        this,
+        &MainWindow::close
+    );
+
+    connect(
+        appMenuBar_,
+        &AppMenuBar::toggleSidebarRequested,
+        this,
+        [this]() {
+            sidebarCollapsed_ = !sidebarCollapsed_;
+            updateResponsiveLayout();
+        }
+    );
+
+    connect(
+        appMenuBar_,
+        &AppMenuBar::fullScreenRequested,
+        this,
+        [this](bool enabled) {
+            if (enabled) {
+                showFullScreen();
+            } else {
+                showNormal();
+            }
+        }
+    );
+
+    connect(
+        appMenuBar_,
+        &AppMenuBar::minimizeWindowRequested,
+        this,
+        &MainWindow::showMinimized
+    );
+
+    connect(
+        appMenuBar_,
+        &AppMenuBar::maximizeWindowRequested,
+        this,
+        &MainWindow::showMaximized
+    );
 
     updateResponsiveLayout();
-}
-
-void MainWindow::createSidebar()
-{
-    auto *sidebarFrame = new QFrame(centralWidget_);
-    sidebarFrame->setObjectName("sidebar");
-
-    sidebar_ = sidebarFrame;
-
-    auto *layout = new QVBoxLayout(sidebar_);
-    layout->setContentsMargins(10, 12, 10, 12);
-    layout->setSpacing(8);
-
-    sidebarLogo_ = new QLabel("❖ THERMORA", sidebar_);
-    sidebarLogo_->setObjectName("sidebarLogo");
-    sidebarLogo_->setAlignment(Qt::AlignCenter);
-
-    layout->addWidget(sidebarLogo_);
-
-    homeButton_ = new QPushButton("⌂  Главная", sidebar_);
-    homeButton_->setObjectName("homeButton");
-
-    projectsButton_ = new QPushButton("▤  Мои проекты", sidebar_);
-    projectsButton_->setObjectName("projectsButton");
-
-    modelsButton_ = new QPushButton("◈  Выбор модели", sidebar_);
-    modelsButton_->setObjectName("modelsButton");
-
-    settingsButton_ = new QPushButton("⚙  Настройки", sidebar_);
-    settingsButton_->setObjectName("settingsButton");
-
-    const QList<QPushButton *> buttons = {
-        homeButton_,
-        projectsButton_,
-        modelsButton_,
-        settingsButton_
-    };
-
-    auto *navigationGroup = new QButtonGroup(this);
-    navigationGroup->setExclusive(true);
-
-    for (auto *button : buttons) {
-        button->setProperty("class", "navButton");
-        button->setCheckable(true);
-        button->setCursor(Qt::PointingHandCursor);
-
-        navigationGroup->addButton(button);
-        layout->addWidget(button);
-    }
-
-    homeButton_->setChecked(true);
-
-    layout->addStretch();
-
-    connect(navigationGroup,
-            QOverload<QAbstractButton *>::of(&QButtonGroup::buttonClicked),
-            this,
-            [this](QAbstractButton *button) {
-        if (button == projectsButton_) {
-            emit openProjectsRequested();
-        } else if (button == modelsButton_) {
-            emit openModelSelectionRequested();
-        } else if (button == settingsButton_) {
-            emit openSettingsRequested();
-        }
-    });
 }
 
 void MainWindow::resizeEvent(QResizeEvent *event)
@@ -223,61 +284,7 @@ void MainWindow::updateResponsiveLayout()
 {
     const int windowWidth = width();
 
-    if (windowWidth < 1100 || sidebarCollapsed_) {
-        sidebar_->setFixedWidth(80);
-    } else {
-        sidebar_->setFixedWidth(230);
-    }
+    const bool compact = windowWidth < 1100 || sidebarCollapsed_;
 
-    updateSidebarButtonTexts();
-}
-
-void MainWindow::updateSidebarButtonTexts()
-{
-    const bool compact = sidebar_->width() == 80;
-
-    const QList<QPushButton *> buttons = {
-        homeButton_,
-        projectsButton_,
-        modelsButton_,
-        settingsButton_
-    };
-
-    if (compact) {
-        sidebarLogo_->setText("❖");
-
-        homeButton_->setText("⌂");
-        projectsButton_->setText("▤");
-        modelsButton_->setText("◈");
-        settingsButton_->setText("⚙");
-
-        homeButton_->setToolTip("Главная");
-        projectsButton_->setToolTip("Мои проекты");
-        modelsButton_->setToolTip("Выбор модели");
-        settingsButton_->setToolTip("Настройки");
-
-        for (auto *button : buttons) {
-            button->setStyleSheet(
-                "text-align: center; padding: 12px 0px;"
-            );
-        }
-    } else {
-        sidebarLogo_->setText("❖ THERMORA");
-
-        homeButton_->setText("⌂  Главная");
-        projectsButton_->setText("▤  Мои проекты");
-        modelsButton_->setText("◈  Выбор модели");
-        settingsButton_->setText("⚙  Настройки");
-
-        homeButton_->setToolTip("");
-        projectsButton_->setToolTip("");
-        modelsButton_->setToolTip("");
-        settingsButton_->setToolTip("");
-
-        for (auto *button : buttons) {
-            button->setStyleSheet(
-                "text-align: left; padding: 12px;"
-            );
-        }
-    }
+    sidebar_->setCompact(compact);
 }

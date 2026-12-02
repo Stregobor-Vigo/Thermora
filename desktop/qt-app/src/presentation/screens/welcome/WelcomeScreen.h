@@ -13,13 +13,13 @@ class WelcomeScreen final : public QWidget
 public:
     explicit WelcomeScreen(QWidget *parent = nullptr);
 
-protected:
-    void resizeEvent(QResizeEvent *event) override;
-
     signals:
         void openProjects();
     void openModelSelection();
     void openSettings();
+
+protected:
+    void resizeEvent(QResizeEvent *event) override;
 
 private:
     QBoxLayout *actionsLayout_ = nullptr;

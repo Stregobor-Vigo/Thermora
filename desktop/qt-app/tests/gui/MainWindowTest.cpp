@@ -12,7 +12,7 @@ void MainWindowTest::testWindowCreation()
 {
     MainWindow window;
 
-    QCOMPARE(window.windowTitle(), QString("Thermora Desktop"));
+    QCOMPARE(window.windowTitle(), QString("Thermora"));
     QVERIFY(window.centralWidget());
 }
 

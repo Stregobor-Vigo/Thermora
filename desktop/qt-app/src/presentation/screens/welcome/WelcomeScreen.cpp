@@ -1,13 +1,13 @@
 
 #include "WelcomeScreen.h"
 
-#include <QLabel>
-#include <QPushButton>
-#include <QVBoxLayout>
-#include <QHBoxLayout>
+#include "../../widgets/cards/ActionCard.h"
+#include "../../widgets/headers/PageHeader.h"
+
 #include <QBoxLayout>
+#include <QLabel>
 #include <QResizeEvent>
-#include <QSizePolicy>
+#include <QVBoxLayout>
 
 WelcomeScreen::WelcomeScreen(QWidget *parent)
     : QWidget(parent)
@@ -35,33 +35,6 @@ WelcomeScreen::WelcomeScreen(QWidget *parent)
             font-size: 20px;
             font-weight: 600;
         }
-
-        QPushButton.actionCard {
-            background-color: #FFFFFF;
-            color: #173B60;
-            border: 1px solid #DCE5EE;
-            border-radius: 12px;
-            padding: 24px;
-            font-size: 17px;
-            font-weight: 600;
-            text-align: center;
-            min-height: 100px;
-        }
-
-        QPushButton.actionCard:hover {
-            background-color: #F0F7FD;
-            border: 1px solid #3684C1;
-        }
-
-        QPushButton#newProjectButton {
-            background-color: #176DA5;
-            color: #FFFFFF;
-            border: 1px solid #176DA5;
-        }
-
-        QPushButton#newProjectButton:hover {
-            background-color: #125A8A;
-        }
     )");
 
     auto *rootLayout = new QVBoxLayout(this);
@@ -70,20 +43,16 @@ WelcomeScreen::WelcomeScreen(QWidget *parent)
 
     rootLayout->addStretch(2);
 
-    auto *title = new QLabel("THERMORA", this);
-    title->setObjectName("welcomeTitle");
-    title->setAlignment(Qt::AlignCenter);
-
-    auto *subtitle = new QLabel(
+    auto *pageHeader = new PageHeader(
+        "THERMORA",
         "Инженерная платформа теплового моделирования",
+        "welcomeTitle",
+        "welcomeSubtitle",
+        Qt::AlignCenter,
         this
     );
-    subtitle->setObjectName("welcomeSubtitle");
-    subtitle->setAlignment(Qt::AlignCenter);
-    subtitle->setWordWrap(true);
 
-    rootLayout->addWidget(title);
-    rootLayout->addWidget(subtitle);
+    rootLayout->addWidget(pageHeader);
 
     rootLayout->addSpacing(45);
 
@@ -97,34 +66,28 @@ WelcomeScreen::WelcomeScreen(QWidget *parent)
     actionsLayout_->setObjectName("welcomeActionsLayout");
     actionsLayout_->setSpacing(18);
 
-    auto *projectsButton = new QPushButton("▤\n\nМои проекты", this);
-    projectsButton->setObjectName("projectsButton");
-    projectsButton->setProperty("class", "actionCard");
-    projectsButton->setCursor(Qt::PointingHandCursor);
-    projectsButton->setSizePolicy(
-        QSizePolicy::Expanding,
-        QSizePolicy::Expanding
-    );
-
-    auto *newProjectButton = new QPushButton(
-        "＋\n\nСоздать проект",
+    auto *projectsButton = new ActionCard(
+        "▤",
+        "Мои проекты",
+        "projectsButton",
+        false,
         this
     );
-    newProjectButton->setObjectName("newProjectButton");
-    newProjectButton->setProperty("class", "actionCard");
-    newProjectButton->setCursor(Qt::PointingHandCursor);
-    newProjectButton->setSizePolicy(
-        QSizePolicy::Expanding,
-        QSizePolicy::Expanding
+
+    auto *newProjectButton = new ActionCard(
+        "＋",
+        "Создать проект",
+        "newProjectButton",
+        true,
+        this
     );
 
-    auto *settingsButton = new QPushButton("⚙\n\nНастройки", this);
-    settingsButton->setObjectName("settingsButton");
-    settingsButton->setProperty("class", "actionCard");
-    settingsButton->setCursor(Qt::PointingHandCursor);
-    settingsButton->setSizePolicy(
-        QSizePolicy::Expanding,
-        QSizePolicy::Expanding
+    auto *settingsButton = new ActionCard(
+        "⚙",
+        "Настройки",
+        "settingsButton",
+        false,
+        this
     );
 
     actionsLayout_->addWidget(projectsButton);
@@ -134,14 +97,26 @@ WelcomeScreen::WelcomeScreen(QWidget *parent)
     rootLayout->addLayout(actionsLayout_);
     rootLayout->addStretch(3);
 
-    connect(projectsButton, &QPushButton::clicked,
-            this, &WelcomeScreen::openProjects);
+    connect(
+        projectsButton,
+        &QPushButton::clicked,
+        this,
+        &WelcomeScreen::openProjects
+    );
 
-    connect(newProjectButton, &QPushButton::clicked,
-            this, &WelcomeScreen::openModelSelection);
+    connect(
+        newProjectButton,
+        &QPushButton::clicked,
+        this,
+        &WelcomeScreen::openModelSelection
+    );
 
-    connect(settingsButton, &QPushButton::clicked,
-            this, &WelcomeScreen::openSettings);
+    connect(
+        settingsButton,
+        &QPushButton::clicked,
+        this,
+        &WelcomeScreen::openSettings
+    );
 }
 
 void WelcomeScreen::resizeEvent(QResizeEvent *event)
